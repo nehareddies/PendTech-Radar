@@ -192,8 +192,7 @@ The underlying concepts demonstrated in this project can be applied to:
 
 Developed as an academic engineering project.
 
-**Team Members:** - \[Member 1\] - \[Member 2\] - \[Member 3\] -
-\[Member 4\]
+**Team Members:** - Mokshaprajit B, Neha Reddy
 
 ## 📜 License
 
