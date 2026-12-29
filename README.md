@@ -1,162 +1,150 @@
-# 📡 PendTech Radar -- Arduino-Based Ultrasonic Radar System
+# 📡 PendTech Radar
+### Arduino-Based Ultrasonic Radar System with Object Tracking
 
-An Arduino-based ultrasonic radar system that detects nearby objects and
-visualizes their positions using ultrasonic distance measurement and
-servo-controlled scanning.
+PendTech Radar is an Arduino-based ultrasonic radar project that detects nearby objects and visualizes their positions using distance measurements and servo-controlled scanning.
+
+---
 
 ## 🌐 Overview
 
-**PendTech Radar** is a mini radar system developed using an Arduino
-UNO, an ultrasonic sensor and a servo motor. The system continuously
-scans its surroundings by rotating the ultrasonic sensor across a
-specified angular range and measuring the distance of objects detected.
+PendTech Radar is developed using an **Arduino UNO**, an **HC-SR04 ultrasonic sensor**, and an **SG90 servo motor**. The servo rotates the sensor across a scanning range while the ultrasonic sensor measures the distance to nearby objects.
 
-By combining angular positioning with distance measurements, the project
-demonstrates the fundamental working principles of a radar-like object
-detection system.
-
-The project aims to provide a simple, affordable and interactive
-demonstration of object detection using embedded systems.
+By combining the scanning angle with the measured distance, the system demonstrates the basic working principles of a radar-like object detection system. It provides an affordable and interactive introduction to embedded systems and ultrasonic sensing.
 
 ## ✨ Features
 
--   **180° Scanning:** Automatically scans the surroundings by rotating
-    the ultrasonic sensor.
--   **Distance Measurement:** Measures the distance of detected objects
-    using ultrasonic waves.
--   **Real-Time Data:** Continuously transmits angle and distance
-    readings through serial communication.
--   **Automated Operation:** Uses a servo motor to control the scanning
-    direction.
--   **Low-Cost Implementation:** Built using readily available
-    electronic components.
--   **Expandable Design:** Can be further developed with graphical
-    interfaces and advanced object tracking.
+| Feature | Description |
+|---|---|
+| 180° Scanning | Automatically scans the surrounding area by rotating the ultrasonic sensor. |
+| Distance Measurement | Measures the distance of detected objects using ultrasonic waves. |
+| Real-Time Data | Transmits angle and distance readings through serial communication. |
+| Automated Operation | Uses a servo motor to control the scanning direction. |
+| Low-Cost Implementation | Uses readily available electronic components. |
+| Expandable Design | Can be extended with graphical visualization and object-tracking features. |
 
 ## 🛠️ Hardware Components
 
-  -----------------------------------------------------------------------
-  Component                           Purpose
-  ----------------------------------- -----------------------------------
-  Arduino UNO                         Main microcontroller
-
-  HC-SR04 Ultrasonic Sensor           Object detection and distance
-                                      measurement
-
-  SG90 Servo Motor                    Controls the scanning angle
-
-  Jumper Wires                        Electrical connections
-
-  Breadboard                          Circuit assembly
-
-  USB Cable                           Power supply and programming
-  -----------------------------------------------------------------------
+| Component | Purpose |
+|---|---|
+| Arduino UNO | Main microcontroller |
+| HC-SR04 Ultrasonic Sensor | Object detection and distance measurement |
+| SG90 Servo Motor | Controls the sensor's scanning angle |
+| Jumper Wires | Electrical connections |
+| Breadboard | Circuit assembly |
+| USB Cable | Power supply and programming |
 
 ## 💻 Software Requirements
 
--   Arduino IDE
--   Arduino Servo Library (`Servo.h`)
--   Serial Monitor (for viewing sensor readings)
+| Software / Library | Purpose |
+|---|---|
+| Arduino IDE | Writing and uploading the Arduino program |
+| Arduino Servo Library (`Servo.h`) | Controlling the servo motor |
+| Serial Monitor | Viewing angle and distance readings |
+| Processing IDE *(if using the visualizer)* | Displaying radar-style output |
 
 ## 🔌 Circuit Connections
 
-The following connections are used in the project:
+Use the following pin connections to assemble the circuit:
 
-  Component Pin     Arduino UNO Pin
-  ----------------- -----------------
-  Ultrasonic VCC    5V
-  Ultrasonic GND    GND
-  Ultrasonic TRIG   Digital Pin 10
-  Ultrasonic ECHO   Digital Pin 11
-  Servo Signal      Digital Pin 9
-  Servo VCC         5V
-  Servo GND         GND
+| Component | Component Pin | Arduino UNO Pin |
+|---|---|---|
+| HC-SR04 Ultrasonic Sensor | VCC | 5V |
+| HC-SR04 Ultrasonic Sensor | GND | GND |
+| HC-SR04 Ultrasonic Sensor | TRIG | Digital Pin 10 |
+| HC-SR04 Ultrasonic Sensor | ECHO | Digital Pin 11 |
+| SG90 Servo Motor | Signal | Digital Pin 9 |
+| SG90 Servo Motor | VCC | 5V |
+| SG90 Servo Motor | GND | GND |
+
+> **Note:** Ensure that all components share a common ground. If the servo causes unstable operation, use a suitable external 5V supply for the servo and connect its ground to the Arduino ground.
 
 ## ⚙️ Working Principle
 
 The system operates through the following sequence:
 
-1.  **Initialization:** The Arduino initializes the ultrasonic sensor
-    and servo motor.
-2.  **Angular Scanning:** The servo motor rotates the ultrasonic sensor
-    from 0° to 180°.
-3.  **Ultrasonic Transmission:** The HC-SR04 emits an ultrasonic pulse.
-4.  **Echo Reception:** The sensor receives the reflected sound wave
-    from an object.
-5.  **Distance Calculation:** The Arduino calculates the distance based
-    on the time taken by the sound wave to travel to the object and
-    return.
-6.  **Data Transmission:** The measured angle and distance are
-    transmitted through serial communication.
-7.  **Continuous Scanning:** The servo reverses direction and repeats
-    the scanning process.
+1. **Initialization:** The Arduino initializes the ultrasonic sensor and servo motor.
+2. **Angular Scanning:** The servo rotates the sensor across the scanning range.
+3. **Ultrasonic Transmission:** The HC-SR04 emits an ultrasonic pulse.
+4. **Echo Reception:** The sensor receives the sound wave reflected by an object.
+5. **Distance Calculation:** The Arduino calculates the distance using the echo travel time.
+6. **Data Transmission:** The measured angle and distance are sent through serial communication.
+7. **Continuous Scanning:** The servo changes direction and repeats the process.
 
-This creates a continuous radar-like scanning mechanism.
+This continuous process produces radar-like scanning data.
 
 ## 🧮 Distance Calculation
 
-The distance is calculated using the time taken by the ultrasonic pulse
-to travel to the object and return.
+The distance is calculated from the time taken by the ultrasonic pulse to travel to an object and return.
 
 **Formula:**
 
-`Distance = (Time × Speed of Sound) / 2`
+```text
+Distance = (Time × Speed of Sound) / 2
+```
 
-The division by 2 accounts for the round-trip journey of the ultrasonic
-wave.
+The result is divided by 2 because the measured time includes the outgoing and returning journey of the ultrasonic wave.
 
 ## 📂 Project Structure
 
-``` text
+The repository contains the following source files:
+
+```text
 PendTech-Radar/
 │
-├── Arduino/
-│   └── radar.ino
-│
-├── README.md
-│
-└── LICENSE
+├── Arduino Uno Code.ino
+├── Processing Code.pde
+└── README.md
 ```
 
-*The folder structure may be updated as the repository develops.*
+- **Arduino Uno Code.ino** – Controls the ultrasonic sensor and servo motor and sends readings over serial communication.
+- **Processing Code.pde** – Used for radar-style graphical visualization, where supported by the project setup.
+- **README.md** – Project documentation and setup instructions.
 
 ## 🚀 Getting Started
 
-Follow these steps to run the project:
+### 1. Clone the Repository
 
-1.  Clone this repository:
+```bash
+git clone https://github.com/nehareddies/PendTech-Radar.git
+```
 
-    ``` bash
-    git clone https://github.com/YOUR-USERNAME/PendTech-Radar.git
-    ```
+### 2. Open the Arduino Code
 
-2.  Open the project folder.
+1. Open the cloned project folder.
+2. Launch the Arduino IDE.
+3. Open `Arduino Uno Code.ino`.
+4. Connect the Arduino UNO to your computer using a USB cable.
+5. Select **Arduino UNO** under **Tools → Board**.
+6. Select the correct port under **Tools → Port**.
 
-3.  Open the `.ino` file using Arduino IDE.
+### 3. Upload the Program
 
-4.  Connect the Arduino UNO to your computer.
+Upload the Arduino sketch to the board and make sure the circuit is connected according to the pin-connection table.
 
-5.  Select **Arduino UNO** under Tools → Board.
+### 4. View the Output
 
-6.  Select the appropriate COM port.
+Open the Arduino Serial Monitor and set the baud rate to **9600**. You should see continuous angle and distance readings.
 
-7.  Upload the code to the Arduino.
+### 5. Run the Processing Visualizer *(if applicable)*
 
-8.  Open the Serial Monitor and set the baud rate to **9600**.
+If you are using the Processing visualization:
 
-9.  Observe the continuous angle and distance readings.
+1. Open `Processing Code.pde` in the Processing IDE.
+2. Select the serial port connected to the Arduino.
+3. Ensure the baud rate and serial data format match the Arduino program.
+4. Run the sketch to view the radar-style display.
 
 ## 📊 Serial Output
 
-The system transmits readings in the following format:
+The Arduino transmits readings in the following format:
 
-``` text
+```text
 angle,distance
 ```
 
-Example:
+**Example:**
 
-``` text
+```text
 0,45
 15,38
 30,25
@@ -164,41 +152,47 @@ Example:
 60,12
 ```
 
-Here: - The first value represents the servo scanning angle in
-degrees. - The second value represents the measured distance in
-centimetres. - A value of `-1` indicates that no valid ultrasonic echo
-was received.
+| Value | Meaning |
+|---|---|
+| First value | Servo scanning angle in degrees |
+| Second value | Measured distance in centimetres |
+| `-1` | No valid ultrasonic echo was received |
 
 ## 🎯 Applications
 
-The underlying concepts demonstrated in this project can be applied to:
+The concepts demonstrated in this project can be applied to:
 
--   Basic obstacle detection systems.
--   Robotics and autonomous navigation.
--   Proximity sensing.
--   Embedded systems experimentation.
--   Educational demonstrations of ultrasonic sensing.
+- Basic obstacle detection systems.
+- Robotics and autonomous navigation.
+- Proximity sensing.
+- Embedded systems experimentation.
+- Educational demonstrations of ultrasonic sensing.
 
 ## 🔮 Future Enhancements
 
--   Develop a graphical radar visualization interface.
--   Integrate real-time object tracking.
--   Improve detection accuracy and scanning performance.
--   Introduce wireless data transmission.
--   Extend the system with additional sensors.
--   Explore integration with robotics and IoT applications.
+- Develop an improved graphical radar visualization interface.
+- Integrate more advanced real-time object tracking.
+- Improve detection reliability and scanning performance.
+- Introduce wireless data transmission.
+- Extend the system with additional sensors.
+- Explore integration with robotics and IoT applications.
 
 ## 👥 Project Team
 
-Developed as an academic engineering project.
+**Developed as an academic engineering project.**
 
-**Team Members:** - Mokshaprajit B, Neha Reddy
+| Team Member |
+|---|
+| Mokshaprajit B |
+| Neha Reddy |
 
 ## 📜 License
 
-This project is intended for educational and experimental purposes.
-Refer to the repository's LICENSE file for usage and distribution terms.
+This project is intended for educational and experimental purposes. Refer to the repository's `LICENSE` file for applicable usage and distribution terms.
 
-------------------------------------------------------------------------
+---
 
-**PendTech Radar \| Exploring Embedded Systems Through Innovation.**
+<p align="center">
+  <strong>PendTech Radar</strong><br>
+  Exploring Embedded Systems Through Innovation.
+</p>
